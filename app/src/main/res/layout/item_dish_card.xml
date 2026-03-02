@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    USED IN: rvRecommended (horizontal list at top)
+    Shows: circular image, veg indicator, favourite icon, rating, name, time, difficulty
+    Key IDs you'll use in RecommendedDishAdapter:
+    - ivDishImage      → load imageUrl with Glide
+    - ivVegIndicator   → green(veg) or red(non-veg) based on isVeg
+    - tvRating         → hardcoded "4.0"
+    - tvDishName       → dishName
+    - tvTime           → time + "min"
+    - tvDifficulty     → hardcoded "Easy"
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="160dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:layout_marginEnd="10dp"
+    android:padding="10dp"
+    android:elevation="2dp">
+
+    <!-- Top row: veg indicator + favourite icon -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Veg / Non-veg square indicator -->
+        <ImageView
+            android:id="@+id/ivVegIndicator"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@android:drawable/presence_online"
+            app:tint="#4CAF50" />
+
+        <!-- Spacer -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Favourite heart icon -->
+        <ImageView
+            android:id="@+id/ivFavourite"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@android:drawable/btn_star_big_off"
+            app:tint="#9E9E9E" />
+
+    </LinearLayout>
+
+    <!-- Circular dish image -->
+    <ImageView
+        android:id="@+id/ivDishImage"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:scaleType="centerCrop"
+        android:background="@drawable/bg_circle_image" />
+
+    <!-- Rating badge -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:background="@drawable/bg_rating_badge">
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:src="@android:drawable/btn_star_big_on"
+            app:tint="#FF6B35" />
+
+        <TextView
+            android:id="@+id/tvRating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="4.0"
+            android:textSize="11sp"
+            android:textColor="#212121"
+            android:layout_marginStart="3dp" />
+
+    </LinearLayout>
+
+    <!-- Dish name -->
+    <TextView
+        android:id="@+id/tvDishName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Dish Name"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#212121"
+        android:gravity="center"
+        android:layout_marginTop="6dp"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <!-- Time + Difficulty row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="4dp">
+
+        <!-- Cook time -->
+        <TextView
+            android:id="@+id/tvTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏱ 30min"
+            android:textSize="10sp"
+            android:textColor="#757575" />
+
+        <!-- Separator dot -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="  |  "
+            android:textSize="10sp"
+            android:textColor="#BDBDBD" />
+
+        <!-- Difficulty level -->
+        <TextView
+            android:id="@+id/tvDifficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Easy"
+            android:textSize="10sp"
+            android:textColor="#757575" />
+
+    </LinearLayout>
+
+</LinearLayout>

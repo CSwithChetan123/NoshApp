@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    USED IN: rvCategories
+    Shows: circular image + category name below
+    Used for BOTH dish categories AND ingredient categories
+    Key IDs you'll use in CategoryAdapter:
+    - ivCategoryImage  → hardcoded image resource (from drawables)
+    - tvCategoryName   → category name (e.g. "Eggs", "Chicken", "Rice")
+    - rootLayout       → change background when selected (highlight orange border)
+
+    CLICK LOGIC (you write this!):
+    When clicked → filter rvDishGrid to show only dishes
+    matching this dishCategory OR ingredientCategory
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootCategoryLayout"
+    android:layout_width="72dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_marginEnd="8dp"
+    android:padding="4dp"
+    android:background="?attr/selectableItemBackground">
+
+    <!-- Circular category image -->
+    <ImageView
+        android:id="@+id/ivCategoryImage"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:scaleType="centerCrop"
+        android:background="@drawable/bg_circle_image" />
+
+    <!-- Category name -->
+    <TextView
+        android:id="@+id/tvCategoryName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Eggs"
+        android:textSize="11sp"
+        android:textColor="#424242"
+        android:gravity="center"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+</LinearLayout>

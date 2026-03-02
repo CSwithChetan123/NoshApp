@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    USED IN: rvPreviouslyCooked (horizontal list)
+    Shows: small image, dish name, time ago, rating
+    Data is HARDCODED - no API needed
+    Key IDs you'll use in PreviouslyCookedAdapter:
+    - ivPrevDishImage  → hardcoded image resource
+    - tvPrevDishName   → hardcoded dish name
+    - tvTimeAgo        → hardcoded "Today • 4:33 pm"
+    - tvPrevRating     → hardcoded rating
+    - tvRateThis       → "Rate This Dish" link (visible only if not rated)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="200dp"
+    android:layout_height="90dp"
+    android:orientation="horizontal"
+    android:background="#FFFFFF"
+    android:layout_marginEnd="10dp"
+    android:padding="10dp"
+    android:gravity="center_vertical"
+    android:elevation="1dp">
+
+    <!-- Small circular dish image -->
+    <ImageView
+        android:id="@+id/ivPrevDishImage"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:scaleType="centerCrop"
+        android:background="@drawable/bg_circle_image" />
+
+    <!-- Text info section -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="10dp">
+
+        <!-- Dish name + favourite -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvPrevDishName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Bokchoy Stirr..."
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#212121"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@android:drawable/btn_star_big_off"
+                app:tint="#9E9E9E" />
+
+        </LinearLayout>
+
+        <!-- Time ago -->
+        <TextView
+            android:id="@+id/tvTimeAgo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Today • 4:33 pm"
+            android:textSize="11sp"
+            android:textColor="#757575"
+            android:layout_marginTop="2dp" />
+
+        <!-- Rate This Dish link (shown when not yet rated) -->
+        <TextView
+            android:id="@+id/tvRateThis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rate This Dish"
+            android:textSize="11sp"
+            android:textColor="#FF6B35"
+            android:layout_marginTop="2dp" />
+
+        <!-- You Rated + stars (shown when already rated) -->
+        <LinearLayout
+            android:id="@+id/layoutRated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="2dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="You Rated  "
+                android:textSize="11sp"
+                android:textColor="#757575" />
+
+            <ImageView
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@android:drawable/btn_star_big_on"
+                app:tint="#FF6B35" />
+
+            <TextView
+                android:id="@+id/tvPrevRating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3.8"
+                android:textSize="11sp"
+                android:textColor="#212121"
+                android:layout_marginStart="3dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

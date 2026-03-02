@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    USED IN: rvDishGrid (bottom filtered grid - 2 columns)
+    THIS IS THE MOST IMPORTANT VIEW - core assignment feature!
+    Shows: veg indicator, favourite, circular image, rating, name, time, difficulty
+    Key IDs you'll use in DishGridAdapter:
+    - ivGridVegIndicator → green(veg) or red(non-veg) based on isVeg
+    - ivGridFavourite    → favourite heart icon
+    - ivGridDishImage    → load imageUrl with Glide
+    - tvGridRating       → hardcoded "4.0"
+    - tvGridDishName     → dishName
+    - tvGridTime         → time + "min"
+    - tvGridDifficulty   → hardcoded "Easy"
+
+    FILTERING LOGIC (you write this!):
+    This RecyclerView uses GridLayoutManager(context, 2)
+    When category clicked → filter List<Dish> → submitList to adapter
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:layout_margin="6dp"
+    android:padding="10dp"
+    android:elevation="2dp">
+
+    <!-- Top row: veg indicator + favourite -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Veg/Non-veg indicator -->
+        <ImageView
+            android:id="@+id/ivGridVegIndicator"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@android:drawable/presence_online"
+            app:tint="#4CAF50" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Favourite icon -->
+        <ImageView
+            android:id="@+id/ivGridFavourite"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@android:drawable/btn_star_big_off"
+            app:tint="#9E9E9E" />
+
+    </LinearLayout>
+
+    <!-- Circular dish image -->
+    <ImageView
+        android:id="@+id/ivGridDishImage"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:scaleType="centerCrop"
+        android:background="@drawable/bg_circle_image" />
+
+    <!-- Rating badge -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:background="@drawable/bg_rating_badge">
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:src="@android:drawable/btn_star_big_on"
+            app:tint="#FF6B35" />
+
+        <TextView
+            android:id="@+id/tvGridRating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="4.0"
+            android:textSize="11sp"
+            android:textColor="#212121"
+            android:layout_marginStart="3dp" />
+
+    </LinearLayout>
+
+    <!-- Dish name -->
+    <TextView
+        android:id="@+id/tvGridDishName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Dish Name"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#212121"
+        android:gravity="center"
+        android:layout_marginTop="6dp"
+        android:maxLines="2"
+        android:ellipsize="end" />
+
+    <!-- Time + Difficulty row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="4dp">
+
+        <TextView
+            android:id="@+id/tvGridTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏱ 30min"
+            android:textSize="10sp"
+            android:textColor="#757575" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="  |  "
+            android:textSize="10sp"
+            android:textColor="#BDBDBD" />
+
+        <TextView
+            android:id="@+id/tvGridDifficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Easy"
+            android:textSize="10sp"
+            android:textColor="#757575" />
+
+    </LinearLayout>
+
+</LinearLayout>

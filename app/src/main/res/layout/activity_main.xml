@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ROOT: Horizontal LinearLayout
+    Splits screen into 2 columns:
+    [Left Nav Bar 80dp] | [Main Content fill]
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="#F5F5F5">
+
+    <!-- ===================== LEFT NAV BAR =====================
+         Fixed 80dp wide, always visible, white background
+         Contains: Home, Reheat, Preset, Copilot, Flavour, Care Mode, Support
+    -->
+    <LinearLayout
+        android:id="@+id/leftNavBar"
+        android:layout_width="80dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
+        android:gravity="center_horizontal">
+
+        <!-- HOME (selected state - orange) -->
+        <LinearLayout
+            android:id="@+id/navHome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/img"
+                app:tint="#FF6B35" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home"
+                android:textSize="10sp"
+                android:textColor="#FF6B35"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- REHEAT -->
+        <LinearLayout
+            android:id="@+id/navReheat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/img_1"
+                app:tint="#9E9E9E" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Reheat"
+                android:textSize="10sp"
+                android:textColor="#9E9E9E"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- PRESET -->
+        <LinearLayout
+            android:id="@+id/navPreset"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/img_2"
+                app:tint="#9E9E9E" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Preset"
+                android:textSize="10sp"
+                android:textColor="#9E9E9E"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- COPILOT -->
+        <LinearLayout
+            android:id="@+id/navCopilot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/img_3"
+                app:tint="#9E9E9E" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Copilot"
+                android:textSize="10sp"
+                android:textColor="#9E9E9E"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- FLAVOUR -->
+        <LinearLayout
+            android:id="@+id/navFlavour"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/img_4"
+                app:tint="#9E9E9E" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Flavour"
+                android:textSize="10sp"
+                android:textColor="#9E9E9E"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- SPACER - pushes Care Mode and Support to bottom -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- CARE MODE -->
+        <LinearLayout
+            android:id="@+id/navCareMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp"
+            android:background="?attr/selectableItemBackground"
+            >
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/img_7"
+                app:tint="#9E9E9E" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Care Mode"
+                android:textSize="10sp"
+                android:textColor="#9E9E9E"
+                android:gravity="center"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- SUPPORT -->
+        <LinearLayout
+            android:id="@+id/navSupport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="8dp"
+            android:layout_marginTop="8dp"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/img_6"
+                app:tint="#9E9E9E" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Support"
+                android:textSize="10sp"
+                android:textColor="#9E9E9E"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ===================== MAIN CONTENT AREA =====================
+         Takes all remaining width (weight=1)
+         Contains everything on the right side
+    -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- ===== TOP SEARCH BAR (fixed, doesn't scroll) ===== -->
+        <LinearLayout
+            android:id="@+id/topSearchBar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:background="#FFFFFF"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:gravity="center_vertical"
+            android:elevation="2dp">
+
+            <!-- Search input field -->
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:hint="Look up dishes"
+                android:textSize="14sp"
+                android:textColorHint="#9E9E9E"
+                android:background="@drawable/bg_search_bar"
+                android:paddingStart="40dp"
+                android:paddingEnd="12dp"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:singleLine="true" />
+
+        </LinearLayout>
+
+        <!-- ===== SCROLLABLE MAIN CONTENT ===== -->
+        <!-- Everything below search bar scrolls together -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- ===== RECOMMENDED / FAVOURITES TABS ===== -->
+                <!-- Two toggle tabs at the top -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_tab_container"
+                    android:padding="4dp">
+
+                    <!-- Recommended Tab (default selected = orange bg) -->
+                    <TextView
+                        android:id="@+id/tabRecommended"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="Recommended"
+                        android:textSize="14sp"
+                        android:textColor="#FF6B35"
+                        android:gravity="center"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:background="@drawable/bg_tab_selected" />
+
+                    <!-- Favourites Tab (default unselected = transparent) -->
+                    <TextView
+                        android:id="@+id/tabFavourites"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="Favourites"
+                        android:textSize="14sp"
+                        android:textColor="#9E9E9E"
+                        android:gravity="center"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:background="@drawable/bg_tab_unselected" />
+
+                </LinearLayout>
+
+                <!-- ===== RECOMMENDED DISHES - HORIZONTAL RECYCLERVIEW =====
+                     Shows ALL dishes from API
+                     Adapter: RecommendedDishAdapter
+                     Item layout: item_dish_card.xml
+                -->
+
+                <!-- ===== PREVIOUSLY COOKED SECTION ===== -->
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvRecommended"
+                    android:layout_width="match_parent"
+                    android:layout_height="240dp"
+                    android:layout_marginTop="12dp"
+                    android:clipToPadding="false"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="↻  Previously Cooked"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="16dp" />
+
+                <!-- Previously cooked horizontal list
+                     Adapter: PreviouslyCookedAdapter
+                     Item layout: item_previously_cooked.xml
+                     Data: hardcoded 3 items
+                -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvPreviouslyCooked"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="8dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:clipToPadding="false" />
+
+                <!-- ===== DISH / INGREDIENTS TOGGLE =====
+                     Switches category circles between Dish categories and Ingredient categories
+                -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_tab_container"
+                    android:padding="4dp">
+
+                    <!-- Dish Tab -->
+                    <TextView
+                        android:id="@+id/tabDish"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="Dish"
+                        android:textSize="14sp"
+                        android:textColor="#9E9E9E"
+                        android:gravity="center"
+                        android:paddingStart="28dp"
+                        android:paddingEnd="28dp"
+                        android:background="@drawable/bg_tab_unselected" />
+
+                    <!-- Ingredients Tab (default selected) -->
+                    <TextView
+                        android:id="@+id/tabIngredients"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:text="Ingredients"
+                        android:textSize="14sp"
+                        android:textColor="#FF6B35"
+                        android:gravity="center"
+                        android:paddingStart="28dp"
+                        android:paddingEnd="28dp"
+                        android:background="@drawable/bg_tab_selected" />
+
+                </LinearLayout>
+
+                <!-- ===== CATEGORY CIRCLES =====
+                     Shows either Dish categories OR Ingredient categories
+                     depending on which toggle is selected above
+                     Adapter: CategoryAdapter
+                     Item layout: item_category.xml
+                -->
+
+                <!-- ===== FILTER BAR =====
+                     Horizontal scrollable filter chips
+                     UI only - no logic needed for assignment
+                -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="12dp"
+                    android:clipToPadding="false"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:scrollbars="none"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:text="⇅  Sort"
+                            android:textSize="12sp"
+                            android:textColor="#424242"
+                            android:gravity="center"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="@drawable/bg_filter_chip"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:text="↻  Previously Cooked"
+                            android:textSize="12sp"
+                            android:textColor="#424242"
+                            android:gravity="center"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="@drawable/bg_filter_chip"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:text="⚡  Quick Recipes"
+                            android:textSize="12sp"
+                            android:textColor="#424242"
+                            android:gravity="center"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="@drawable/bg_filter_chip"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:text="🍽  Cuisines"
+                            android:textSize="12sp"
+                            android:textColor="#424242"
+                            android:gravity="center"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="@drawable/bg_filter_chip"
+                            android:layout_marginEnd="8dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:text="🥗  Diet Type"
+                            android:textSize="12sp"
+                            android:textColor="#424242"
+                            android:gravity="center"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="@drawable/bg_filter_chip" />
+
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+
+                <!-- ===== FILTERED DISHES GRID =====
+                     Shows dishes filtered by selected category
+                     THIS IS THE CORE FEATURE!
+                     Adapter: DishGridAdapter
+                     Item layout: item_dish_grid.xml
+                     Logic: filter dishes by selected category
+                -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvDishGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false" />
+
+                <!-- Bottom spacing -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+</LinearLayout>
